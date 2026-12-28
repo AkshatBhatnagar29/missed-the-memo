@@ -4,7 +4,7 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 
 ![The secret memo, the discussion and the reveal](docs/screens.png)
 
-**Live:** _add the link after deploying_
+**Live:** https://missed-the-memo.onrender.com (the first visit can take about a minute while the free server wakes up)
 
 **Trying it alone?** Start a room and add three practice bots, or run a tournament and add bots six at a time.
 

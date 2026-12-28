@@ -7,6 +7,9 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /healthz
+    # Editing docs must not restart the server and end running games.
+    buildFilter:
+      ignoredPaths: [README.md, docs/**, .github/**]
     envVars:
       - key: SECRET_KEY
         generateValue: true
