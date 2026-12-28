@@ -1,0 +1,9 @@
+# Two app nodes sharing one Redis: http://localhost:8001 and http://localhost:8002
+x-app: &app
+  build: .
+  environment: { REDIS_URL: "redis://redis:6379", SECRET_KEY: "local-only", TIME_SCALE: "${TIME_SCALE:-1}" }
+  depends_on: [redis]
+services:
+  redis: { image: "redis:7-alpine" }
+  node1: { <<: *app, ports: ["8001:8000"] }
+  node2: { <<: *app, ports: ["8002:8000"] }

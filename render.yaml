@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: missed-the-memo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: missed-the-memo-state, property: connectionString }
+  - type: keyvalue
+    name: missed-the-memo-state
+    plan: free
+    region: singapore
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
