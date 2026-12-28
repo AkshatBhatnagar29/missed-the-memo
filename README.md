@@ -63,9 +63,9 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 
 **Limits, honestly**
 
-- Game state is temporary: Redis only, gone six hours after the last move. History or all-time leaderboards would need Postgres.
+- Game state is temporary, even with Redis: gone six hours after the last move. History or all-time leaderboards would need Postgres.
 - The commit script touches a game and the shared timer set together. Redis Cluster would need timers split by shard. One Redis is far from its limit at this size.
-- The free hosting plan runs one node and sleeps after 15 idle minutes, so the first visit can take about a minute. Running several nodes needs a paid plan and no code change.
+- The live demo is one free node using the in-memory store, so a restart or redeploy ends any running game. It also sleeps after 15 idle minutes, and the first visit can then take about a minute. Setting `REDIS_URL` moves state to Redis, and a paid plan allows several nodes. Neither needs a code change.
 - Clearing browser data loses your seat. Anyone with the code can join until the game starts; the host can remove them from the lobby.
 
 ## Tested
@@ -92,7 +92,7 @@ cd backend && python -m pytest
 python scripts/simulate.py --players 200 --url http://localhost:8001 --url http://localhost:8002
 ```
 
-**Deploy:** on [Render](https://render.com), choose New, then Blueprint, and pick this repository. `render.yaml` creates the web service and Redis.
+**Deploy:** on [Render](https://render.com), choose New, then Blueprint, and pick this repository. `render.yaml` creates one free web service that keeps state in memory. To survive restarts or run several nodes, create a Render Key Value instance in the same region and set its internal URL as `REDIS_URL` on the service.
 
 | Variable | Meaning |
 |---|---|
