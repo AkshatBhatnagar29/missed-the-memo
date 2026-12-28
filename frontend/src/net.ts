@@ -72,6 +72,7 @@ export function useGame<S extends GameState>(code: string, token: string | null)
   const [gone, setGone] = useState(false);
   const [error, setError] = useState<Live<S>["error"]>(null);
   const socket = useRef<WebSocket | null>(null);
+  const lastSent = useRef({ text: "", at: 0 });
 
   const fail = useCallback((text: string) => setError((e) => ({ text, n: (e?.n ?? 0) + 1 })), []);
 
@@ -156,8 +157,16 @@ export function useGame<S extends GameState>(code: string, token: string | null)
   const send = useCallback(
     (cmd: Command) => {
       const ws = socket.current;
-      if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(cmd));
-      else fail("Reconnecting. Try again in a second.");
+      if (ws?.readyState !== WebSocket.OPEN) {
+        fail("Reconnecting. Try again in a second.");
+        return;
+      }
+      const text = JSON.stringify(cmd);
+      const now = performance.now();
+      // A double tap on a slow connection is one action. Adding several bots is not.
+      if (cmd.type !== "add_bot" && text === lastSent.current.text && now - lastSent.current.at < 700) return;
+      lastSent.current = { text, at: now };
+      ws.send(text);
     },
     [fail],
   );

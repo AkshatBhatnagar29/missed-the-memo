@@ -2,7 +2,7 @@ import type { Go } from "./Home";
 import { dropSeat, type Live, useGame } from "./net";
 import { PackSelect, RoomView, Standings, Stepper } from "./RoomView";
 import type { RoomState, TournamentState } from "./types";
-import { Confetti, Face, Invite, Message, Mute, Name, Rules, Status, Timer, useOnChange } from "./ui";
+import { Confetti, Face, Invite, Message, Mute, Name, Rules, Status, Timer, useDraft, useOnChange } from "./ui";
 import { play } from "./sound";
 
 type LiveEvent = Omit<Live<TournamentState>, "state"> & { state: TournamentState };
@@ -86,6 +86,8 @@ function Podium({ state, you }: { state: TournamentState; you: string | null }) 
 
 function BigScreen({ live, go, kicked }: { live: LiveEvent; go: Go; kicked: boolean }) {
   const { state, send, endsAt } = live;
+  const [draft, edit] = useDraft({ rounds: state.rounds, pack: state.pack });
+  const save = (change: Partial<typeof draft>) => send({ type: "settings", ...edit(change) });
   useOnChange(state.joined, (now, before) => now > before && play("key"));
   useOnChange(state.phase, (now) => play(now === "finished" ? "win" : "phase"));
 
@@ -105,8 +107,8 @@ function BigScreen({ live, go, kicked }: { live: LiveEvent; go: Go; kicked: bool
             <Invite code={state.code} big />
             {state.organiser && (
               <div className="settings">
-                <Stepper label="Rounds per table" value={state.rounds} onChange={(rounds) => send({ type: "settings", rounds, pack: state.pack })} />
-                <PackSelect packs={state.packs} value={state.pack} onChange={(pack) => send({ type: "settings", rounds: state.rounds, pack })} />
+                <Stepper label="Rounds per table" value={draft.rounds} onChange={(rounds) => save({ rounds })} />
+                <PackSelect packs={state.packs} value={draft.pack} onChange={(pack) => save({ pack })} />
                 <button className="quiet" onClick={() => send({ type: "add_bot", count: 6 })}>Add 6 practice bots</button>
               </div>
             )}

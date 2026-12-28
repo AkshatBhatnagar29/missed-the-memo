@@ -3,7 +3,7 @@ import type { Go } from "./Home";
 import { dropSeat, type Live } from "./net";
 import { play } from "./sound";
 import type { Command, Player, RoomState, Round } from "./types";
-import { Confetti, Face, Invite, Message, Mute, Name, Rules, Timer, useOnChange } from "./ui";
+import { Confetti, Face, Invite, Message, Mute, Name, Rules, Timer, useDraft, useOnChange } from "./ui";
 
 type Send = (cmd: Command) => void;
 type LiveRoom = Omit<Live<RoomState>, "state"> & { state: RoomState };
@@ -124,13 +124,14 @@ function Lobby({ state, send, go }: { state: RoomState; send: Send; go: Go }) {
 
 function SettingsForm({ settings, send }: { settings: RoomState["settings"]; send: Send }) {
   const [words, setWords] = useState(settings.custom_words.join("\n"));
-  const custom = settings.pack === "Our office";
-  const save = (change: Partial<{ rounds: number; pack: string; custom_words: string[] }>) =>
-    send({ type: "settings", rounds: settings.rounds, pack: settings.pack, custom_words: settings.custom_words, ...change });
+  const { rounds, pack, custom_words } = settings;
+  const [draft, edit] = useDraft({ rounds, pack, custom_words });
+  const custom = draft.pack === "Our office";
+  const save = (change: Partial<typeof draft>) => send({ type: "settings", ...edit(change) });
   return (
     <section className="sheet settings">
-      <Stepper label="Rounds" value={settings.rounds} onChange={(rounds) => save({ rounds })} />
-      <PackSelect packs={settings.packs} value={settings.pack} onChange={(pack) => save({ pack })} />
+      <Stepper label="Rounds" value={draft.rounds} onChange={(rounds) => save({ rounds })} />
+      <PackSelect packs={settings.packs} value={draft.pack} onChange={(pack) => save({ pack })} />
       {custom && (
         <label>
           Your own words, one per line ({settings.custom_count} saved, at least 8)

@@ -74,6 +74,7 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 - 200 simulated players over real sockets on two nodes: 40 tables in 3 stages, every player finished, no errors and no leaked words.
 - 100 players with one of the two nodes killed mid-game: every player reconnected and finished.
 - With 200 players, an action was committed in 2 ms (median) and 20 ms (99th percentile). Clients were on the same machine, so real phones add their network delay.
+- On the live free server: a 40-player tournament, seated in 5 seconds, with actions committed in about 0.3 seconds from a distant network.
 - A full game and a tournament through real Chrome at phone and laptop sizes. Not yet tested on a physical iPhone or Android phone.
 
 ## Run it

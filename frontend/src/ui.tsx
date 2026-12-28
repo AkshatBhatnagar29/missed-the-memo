@@ -168,6 +168,24 @@ export function useWakeLock() {
   }, []);
 }
 
+/** Shows edits at once instead of after a round trip, so quick taps add up. Falls back to the server's value. */
+export function useDraft<T extends object>(saved: T): [T, (change: Partial<T>) => T] {
+  const [draft, setDraft] = useState<T | null>(null);
+  const latest = useRef(saved);
+  latest.current = draft ?? saved;
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const edit = (change: Partial<T>) => {
+    const next = { ...latest.current, ...change };
+    latest.current = next;
+    setDraft(next);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setDraft(null), 2000);
+    return next;
+  };
+  return [draft ?? saved, edit];
+}
+
 /** Runs `fn` when `value` changes, but not on first render. */
 export function useOnChange<T>(value: T, fn: (now: T, before: T) => void) {
   const last = useRef(value);
