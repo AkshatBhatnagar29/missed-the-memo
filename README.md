@@ -4,7 +4,7 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 
 ![The secret memo, the discussion and the reveal](docs/screens.png)
 
-**Live:** https://missed-the-memo.onrender.com (the first visit can take about a minute while the free server wakes up)
+**Live:** https://imposter-memo.onrender.com (the first visit can take about a minute while the free server wakes up)
 
 **Trying it alone?** Start a room and add three practice bots, or run a tournament and add bots six at a time.
 
@@ -76,7 +76,8 @@ The full guide is in the game: **How to play** on the start, join and lobby scre
 - 200 simulated players over real sockets on two nodes: 40 tables in 3 stages, every player finished, no errors and no leaked words.
 - 100 players with one of the two nodes killed mid-game: every player reconnected and finished.
 - With 200 players, an action was committed in 2 ms (median) and 20 ms (99th percentile). Clients were on the same machine, so real phones add their network delay.
-- On the live free server: a 40-player tournament, seated in 5 seconds, with actions committed in about 0.3 seconds from a distant network.
+- On the live Render server, from one distant machine: 30 separate rooms (180 players) at once, and a full 300-player tournament (50, then 8, then 1 table). Every player finished, no votes were lost and no words leaked. Actions were committed in about 0.3 seconds with 200 players and 0.4 with 300.
+- Also on the live server: 20 people racing for 11 seats, forged seat tokens, junk messages and floods of messages and new rooms, all handled as intended.
 - A full game and a tournament through real Chrome at phone and laptop sizes. Not yet tested on a physical iPhone or Android phone.
 
 ## Run it
