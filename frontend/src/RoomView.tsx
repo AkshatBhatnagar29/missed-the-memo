@@ -3,7 +3,7 @@ import type { Go } from "./Home";
 import { dropSeat, type Live } from "./net";
 import { play } from "./sound";
 import type { Command, Player, RoomState, Round } from "./types";
-import { Confetti, Face, Invite, Message, Mute, Name, Rules, Timer, useDraft, useOnChange } from "./ui";
+import { Confetti, Face, HowToPlay, Invite, Message, Mute, Name, Timer, useDraft, useOnChange } from "./ui";
 
 type Send = (cmd: Command) => void;
 type LiveRoom = Omit<Live<RoomState>, "state"> & { state: RoomState };
@@ -52,6 +52,8 @@ export function RoomView({ live, watching, go, footer }: { live: LiveRoom; watch
       <header className="bar">
         <span>{state.label ?? state.code}<small>{state.round_no > state.settings.rounds ? "Tie-break round" : `Round ${state.round_no} of ${state.settings.rounds}`}</small></span>
         <Timer endsAt={endsAt} urgent={myTurn || phase === "voting"} />
+        {/* The key closes the guide when it's time to act, so nobody misses their turn reading. */}
+        <HowToPlay key={`${myTurn}${phase}`} icon />
         <Mute />
       </header>
       <h1 key={phase} className="phase-title">{TITLES[phase]}</h1>
@@ -107,7 +109,7 @@ function Lobby({ state, send, go }: { state: RoomState; send: Send; go: Go }) {
       </section>
       {host && <SettingsForm settings={settings} send={send} />}
       {!host && <p className="note">{settings.rounds} {settings.rounds === 1 ? "round" : "rounds"}, word pack: {settings.pack}</p>}
-      <Rules />
+      <HowToPlay />
       {you && (
         <button className="quiet on-dark" onClick={() => { send({ type: "leave" }); dropSeat(state.code); go("/"); }}>Leave room</button>
       )}

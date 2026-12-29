@@ -100,13 +100,24 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
 .you { display: flex; gap: 14px; align-items: flex-end; }
 .you label { flex: 1; min-width: 0; }
 .face-pick { display: grid; justify-items: center; font-weight: 700; color: var(--carbon); padding: 0; }
-.rules { background: var(--carbon-deep); border-radius: var(--radius); padding: 0 18px; text-align: left; }
-.rules summary { min-height: 50px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
-.rules summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; }
-.rules[open] summary::after { content: "−"; }
-.rules ol { list-style: decimal; padding-left: 1.2em; display: grid; gap: 8px; }
-.rules p { padding: 12px 0 18px; }
-.sheet .rules { background: #f3f5fc; }
+.how-button { background: var(--carbon-deep); color: #fff; border-radius: var(--radius); min-height: 50px; padding: 0 18px; font-weight: 700; width: 100%; }
+.sheet .how-button { background: #f3f5fc; color: var(--carbon); }
+.help { font-size: 1.4rem; font-weight: 800; }
+html:has(dialog[open]) { overflow: hidden; }
+.how { margin: auto; padding: 0; border: 0; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); border-radius: var(--radius); font-size: 1rem; font-weight: 500; line-height: 1.4; text-align: left; animation: drop .2s ease-out; }
+.how::backdrop { background: #111850b8; }
+.how-body { padding: 0 20px 22px; display: grid; gap: 14px; }
+.how header { position: sticky; top: 0; background: var(--paper); display: flex; align-items: center; justify-content: space-between; padding: 12px 0 8px; border-bottom: 3px solid var(--ink); }
+.how .icon { font-size: 1.8rem; font-weight: 700; margin-right: -10px; }
+.how :focus-visible { outline-color: var(--carbon); }
+.how h3 { font-size: 1.1rem; font-weight: 800; margin-top: 4px; }
+.how ol { list-style: decimal; padding-left: 1.4em; display: grid; gap: 10px; }
+.how ol li::marker { font-weight: 800; }
+.how ul { list-style: disc; padding-left: 1.2em; display: grid; gap: 6px; }
+.how q { font: 700 1rem var(--typed); quotes: none; background: #e9edfb; border-radius: 5px; padding: 3px 6px 0; }
+.how table { border-collapse: collapse; width: 100%; }
+.how td { border-top: 1px solid var(--rule); padding: 8px 0; }
+.how td:last-child { text-align: right; padding-left: 16px; font: 700 1.2rem var(--typed); }
 
 /* Invite */
 .invite { display: flex; gap: 16px; align-items: center; }

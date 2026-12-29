@@ -8,12 +8,14 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 
 **Trying it alone?** Start a room and add three practice bots, or run a tournament and add bots six at a time.
 
-## How it plays
+## How to play
 
 1. Hold the memo to read your word. The impostor sees only the category.
 2. Take turns giving a clue of up to four words.
 3. Argue out loud and tap someone to point a finger at them, live on everybody's phone.
 4. Vote. If the impostor alone has the most votes they are caught, but can still guess the word to steal points.
+
+The full guide is in the game: **How to play** on the start, join and lobby screens, and the **?** button during a round.
 
 | Result | Points |
 |---|---|

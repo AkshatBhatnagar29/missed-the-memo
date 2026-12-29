@@ -137,18 +137,57 @@ export function Invite({ code, big }: { code: string; big?: boolean }) {
   );
 }
 
-export function Rules() {
+const STEPS = [
+  ["Read your memo", "Hold it to see the secret word. One person, the impostor, sees only the category. Keep your screen to yourself."],
+  ["Give a clue", "Take turns, up to four words each. With fewer than six players you go round twice. Show that you know the word without giving it away."],
+  ["Talk it over", "Argue out loud. Tap someone to point at them, and everyone sees it."],
+  ["Vote", "Tap whoever you think is bluffing. You can change your vote until everyone is in."],
+  ["Reveal", "If the impostor alone has the most votes, they are caught. They then get one guess at the word to steal points. A tie lets them escape."],
+];
+const POINTS = [
+  ["You voted for the impostor", "2"],
+  ["Impostor caught and guesses wrong, for each of the others", "+1"],
+  ["Impostor escapes", "3"],
+  ["Impostor caught but guesses the word", "2"],
+];
+
+/** The guide, behind a button. `icon` is the small version for the bar above a running game. */
+export function HowToPlay({ icon }: { icon?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+  }, [open]);
+  const close = () => setOpen(false);
   return (
-    <details className="rules">
-      <summary>How to play</summary>
-      <ol>
-        <li>Everyone gets the same secret word, except one impostor who only sees the category.</li>
-        <li>Take turns giving a short clue. Prove you know the word without giving it away.</li>
-        <li>Talk it over, point fingers, then vote.</li>
-        <li>A caught impostor gets one comeback: guess the word to steal points.</li>
-      </ol>
-      <p>Right vote: 2 points. Impostor caught and guesses wrong: 1 more for each of the others. Impostor escapes: 3. Comeback guess: 2.</p>
-    </details>
+    <>
+      {icon
+        ? <button className="icon help" aria-label="How to play" onClick={() => setOpen(true)}>?</button>
+        : <button className="how-button" onClick={() => setOpen(true)}>How to play</button>}
+      {open && (
+        <dialog ref={dialog} className="how" aria-labelledby="how-title" onClose={close} onClick={(e) => e.target === e.currentTarget && close()}>
+          <div className="how-body">
+            <header>
+              <h2 id="how-title">How to play</h2>
+              <button className="icon" aria-label="Close" onClick={close}>×</button>
+            </header>
+            <p>Everyone gets the same secret word, except one person who missed the memo. Find them, or bluff if it's you.</p>
+            <ol>{STEPS.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}</ol>
+            <h3>An example</h3>
+            <p>The word is <q>Samosa</q> and the category is Pantry. <q>Triangle</q> is a good clue. <q>Fried potato snack</q> hands it to the impostor. <q>Tasty</q> makes you look like one.</p>
+            <h3>Points</h3>
+            <table><tbody>{POINTS.map(([what, n]) => <tr key={what}><td>{what}</td><td>{n}</td></tr>)}</tbody></table>
+            <h3>Good to know</h3>
+            <ul>
+              <li>You need 4 to 12 players. The host can add practice bots to fill seats.</li>
+              <li>Every step has a timer. It moves on early once everyone is done.</li>
+              <li>If your phone drops out, open the same link again. Your seat is kept.</li>
+              <li>In a tournament, the best players at each table move on until one final table is left. Your phone takes you there.</li>
+            </ul>
+          </div>
+        </dialog>
+      )}
+    </>
   );
 }
 

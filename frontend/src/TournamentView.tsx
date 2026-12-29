@@ -2,7 +2,7 @@ import type { Go } from "./Home";
 import { dropSeat, type Live, useGame } from "./net";
 import { PackSelect, RoomView, Standings, Stepper } from "./RoomView";
 import type { RoomState, TournamentState } from "./types";
-import { Confetti, Face, Invite, Message, Mute, Name, Rules, Status, Timer, useDraft, useOnChange } from "./ui";
+import { Confetti, Face, HowToPlay, Invite, Message, Mute, Name, Status, Timer, useDraft, useOnChange } from "./ui";
 import { play } from "./sound";
 
 type LiveEvent = Omit<Live<TournamentState>, "state"> & { state: TournamentState };
@@ -39,7 +39,7 @@ function Phone({ live, token, go }: { live: LiveEvent; token: string | null; go:
         <Face avatar={me.avatar} size={96} />
         <p>{state.title} starts when the organiser says so. {state.joined} {state.joined === 1 ? "person has" : "people have"} joined.</p>
         <p>Keep this page open. It takes you to your table by itself.</p>
-        <Rules />
+        <HowToPlay />
         <button className="quiet" onClick={() => { send({ type: "leave" }); dropSeat(state.code); go("/"); }}>Leave tournament</button>
       </Message>
     );
@@ -125,6 +125,7 @@ function BigScreen({ live, go, kicked }: { live: LiveEvent; go: Go; kicked: bool
               ))}
             </ul>
             <p className="note">Tables of 4 to 8. The best from each table meet at one final table.</p>
+            <HowToPlay />
           </section>
         </div>
         {state.organiser && (

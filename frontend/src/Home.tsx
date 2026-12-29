@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { api, saveSeat, type Seat } from "./net";
-import { Face, FACE_COUNT, Rules } from "./ui";
+import { Face, FACE_COUNT, HowToPlay } from "./ui";
 
 export type Go = (path: string) => void;
 
@@ -125,7 +125,7 @@ export function Home({ go }: { go: Go }) {
         )}
         {error && <p className="form-error" role="alert">{error}</p>}
       </section>
-      <Rules />
+      <HowToPlay />
     </main>
   );
 }
@@ -160,7 +160,7 @@ export function JoinPage({ code, go }: { code: string; go: Go }) {
         {game && <button className={closed ? "primary" : "quiet"} onClick={() => go(`/${code}/screen`)}>Just watch</button>}
         <button className="quiet" onClick={() => go("/")}>{missing ? "Back to start" : "Use another code"}</button>
       </section>
-      <Rules />
+      <HowToPlay />
     </main>
   );
 }
