@@ -6,7 +6,7 @@ An office impostor game. Everyone receives the same secret memo, except one pers
 
 **Live:** https://imposter-memo.onrender.com (the first visit can take about a minute while the free server wakes up)
 
-**Trying it alone?** Start a room and add three practice bots, or run a tournament and add bots six at a time.
+**Trying it alone?** Start a room and add three practice bots, or run a tournament and add bots six at a time. Bots follow simple rules with some randomness; no AI model is involved.
 
 ## How to play
 
@@ -76,7 +76,7 @@ The full guide is in the game: **How to play** on the start, join and lobby scre
 - 200 simulated players over real sockets on two nodes: 40 tables in 3 stages, every player finished, no errors and no leaked words.
 - 100 players with one of the two nodes killed mid-game: every player reconnected and finished.
 - With 200 players, an action was committed in 2 ms (median) and 20 ms (99th percentile). Clients were on the same machine, so real phones add their network delay.
-- On the live Render server, from one distant machine: 30 separate rooms (180 players) at once, and a full 300-player tournament (50, then 8, then 1 table). Every player finished, no votes were lost and no words leaked. Actions were committed in about 0.3 seconds with 200 players and 0.4 with 300.
+- On the live Render server, from one distant machine: 30 separate rooms (180 players) at once, and a full 300-player tournament (50, then 8, then 1 table). Every player finished, no votes were lost and no words leaked. Actions were committed in about 0.3 seconds with 200 players and 0.4 with 300. In one 300-player run with 60 more players in other rooms, 40 connections dropped or opened slowly; all of them reconnected and finished.
 - Also on the live server: 20 people racing for 11 seats, forged seat tokens, junk messages and floods of messages and new rooms, all handled as intended.
 - A full game and a tournament through real Chrome at phone and laptop sizes. Not yet tested on a physical iPhone or Android phone.
 
@@ -102,4 +102,4 @@ python scripts/simulate.py --players 200 --url http://localhost:8001 --url http:
 |---|---|
 | `REDIS_URL` | Shared state. Without it, state stays in memory on one node. |
 | `SECRET_KEY` | Signs seat tokens. Required with Redis. |
-| `TIME_SCALE` | Multiplies every timer. `0.1` for load tests, normally unset. |
+| `TIME_SCALE` | Multiplies the phase, break and bot timers. `0.1` for load tests, normally unset. |
